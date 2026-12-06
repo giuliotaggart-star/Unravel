@@ -91,6 +91,13 @@
     "brainLabels": {
       "lobe": "Temporal lobe",
       "sample": "Sample: middle temporal gyrus"
+    },
+    "sceneLabels": {
+      "genes": [
+        "Gene A",
+        "Gene B",
+        "Gene C"
+      ]
     }
   },
   "poll": {
@@ -3562,7 +3569,13 @@
           "Intermediate",
           "High"
         ],
-        "note": "Illustration, not data"
+        "note": "Illustration, not data",
+        "legend": [
+          "Neuron",
+          "Amyloid plaque (between neurons)",
+          "Tau tangle (inside a neuron)",
+          "Immune cell (microglia)"
+        ]
       },
       "knot": {
         "label": "Unravel this",
@@ -3579,7 +3592,7 @@
           }
         ]
       },
-      "alt": "A network of neurons. As the pathology level rises, links fade, neurons dim and immune cells gather."
+      "alt": "A network of neurons. As the pathology level rises, links fade, neurons dim and fill with tangles, plaques appear between them and immune cells gather."
     },
     {
       "id": "cells",
@@ -3619,7 +3632,7 @@
         "title": "Why does this matter?",
         "body": "If you only measure the brain as a whole, a big loss in one small group of cells can vanish into the average. You will meet three of these cell types again in the lab."
       },
-      "alt": "Four labelled groups of cells: excitatory neurons with long links, inhibitory neurons with short blunt links, branching immune cells, and wrapping support cells."
+      "alt": "Four cards, each with a drawing: excitatory neurons with a long outgoing fibre, a bushy inhibitory neuron ending on its neighbour, finely branched immune cells, and support cells, one touching a blood vessel and one wrapping fibres in myelin."
     },
     {
       "id": "one-at-a-time",
@@ -3644,27 +3657,27 @@
   "dataSteps": [
     {
       "caption": "**{{donorTotal}} people** donated their brains to research after they died.",
-      "alt": "A side view of the brain."
+      "alt": "A side view of the brain, beside one dot for each of the donors."
     },
     {
       "caption": "Pathologists graded each brain’s [[pathology level]]: **Not AD** (no Alzheimer’s disease), **Low, Intermediate** or **High**.",
-      "alt": "Four columns, one for each pathology level, filling with the real number of donors."
+      "alt": "The donors' dots sorted into four columns, one for each pathology level, with the real number in each."
     },
     {
       "caption": "Scientists took a small piece from one region, the [[middle temporal gyrus]].",
-      "alt": "A small block lifts out of the temporal lobe."
+      "alt": "The middle fold of the temporal lobe is marked on the brain. A lens shows the layers of cells in the sample."
     },
     {
       "caption": "They separated the tissue into single cell [[nuclei]].",
-      "alt": "The block breaks into individual nuclei."
+      "alt": "A block of tissue breaks up into separate cell nuclei."
     },
     {
       "caption": "For each nucleus, they counted the [[mRNA]] messages: which genes were switched on.",
-      "alt": "One nucleus opens to show short strands being counted."
+      "alt": "One nucleus, enlarged, with short mRNA strands inside. Beside it, a count of the strands from three genes."
     },
     {
       "caption": "==Add up one person’s cells and you get one dot on a chart.==",
-      "alt": "The nuclei gather into a single dot that drops on to a chart."
+      "alt": "The nuclei gather into a single dot that lands on a chart, beside the dots of other donors."
     }
   ],
   "about": {
