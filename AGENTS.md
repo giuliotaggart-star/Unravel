@@ -36,3 +36,7 @@ use the editor.
 - Navigation: 5 groups from `journey` in the JSON live in the Menu sheet; practice steps are numbered except `standalone` ones (Solo explore); About is the hub, not a step.
 - Student progress (poll, lab, essay, findings) stays in localStorage; the only exception is poll results, which are sent to the optional `pollEndpoint` from the JSON config when set, with a notice shown, matching the site's no-tracking privacy promise.
 - Polls: the warm-up poll (/poll) hides answers; the exit poll (/exit-poll) reveals them and compares with the start. Both carry a random device id (`anonId`) via `src/lib/unravel/poll.ts` so rows pair up without names.
+- Pictures are hand-drawn SVG in `src/components/unravel/illustrations.tsx` (the brain, cortex, nuclei and each cell type); no image files, no chart library. Labels come from the JSON, and an illustration never puts invented amounts next to a real gene name.
+- Fonts ship with the site (Fontsource packages imported in `src/styles.css`). No page may load anything from another website: no CDN links, embeds or remote fonts.
+- Report feedback (`src/lib/unravel/feedback.ts`) is a fixed set of checks that runs in the browser. It never sends a student's writing anywhere and never writes for them; every sentence it shows lives under `writing.feedback.rules` in the JSON, and `src/test/feedback.test.ts` fails if a rule has no sentence.
+- On GitHub Pages the base path comes from `GITHUB_REPOSITORY` in `vite.config.ts`; never hardcode the repository name.
