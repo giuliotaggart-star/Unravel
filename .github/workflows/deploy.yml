@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
+      # Lovable keeps bun.lock up to date but not package-lock.json, so a strict install can fail
+      # after a Lovable dependency bump. Fall back to a normal install rather than failing the deploy.
+      - run: npm ci || npm install --no-audit --no-fund
       - run: npm run build
         env:
           GITHUB_ACTIONS: "true"

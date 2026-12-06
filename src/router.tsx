@@ -8,7 +8,7 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     // Works on both the Lovable preview (base "/") and the GitHub Pages
-    // build (base "/unravel-the-brain-lab/"): Vite injects the right value.
+    // build (base "/<repository name>/"): Vite injects the right value.
     basepath: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
     context: { queryClient },
     scrollRestoration: true,
