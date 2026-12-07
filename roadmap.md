@@ -7,6 +7,7 @@
 - Privacy notice: state how long entries and poll rows are kept
 
 ## Done
+- Browser-tab icon is now an Unravel mark; it was the Imperial wordmark, which the project's own rule keeps off the site until permission is confirmed
 - Journey checked end to end in a browser at desktop and phone width (poll, background, data, lab, report writer, exit poll): no errors, no sideways scrolling, and the only request that leaves the site is the anonymous poll row
 - Warm-up poll asks for the year group before sending, so class results can be compared; every chapter page now has a top-level heading for screen readers
 - AI writing tutor: written up as a specification only (`tools/ai-tutor/SPEC.md`), not built, with the reasons and the decisions it needs
