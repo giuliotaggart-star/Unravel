@@ -7,6 +7,9 @@
 - Privacy notice: state how long entries and poll rows are kept
 
 ## Done
+- Journey checked end to end in a browser at desktop and phone width (poll, background, data, lab, report writer, exit poll): no errors, no sideways scrolling, and the only request that leaves the site is the anonymous poll row
+- Warm-up poll asks for the year group before sending, so class results can be compared; every chapter page now has a top-level heading for screen readers
+- AI writing tutor: written up as a specification only (`tools/ai-tutor/SPEC.md`), not built, with the reasons and the decisions it needs
 - Deploys fixed: the site address now follows the repository's name (it broke when the repo was renamed to Unravel), and the install step no longer fails when Lovable bumps a dependency
 - Fonts ship with the site, so no page loads anything from another website; privacy notice updated to match
 - New hand-drawn illustrations: side view of the brain with the middle temporal gyrus marked, a lens on the cortical layers, nuclei, an opened nucleus with mRNA, and each cell type with its real shape; the data walkthrough shows one dot per donor

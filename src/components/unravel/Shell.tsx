@@ -239,7 +239,12 @@ export function ChapterOpener({ id, heading, intro, children, compact }: { id: s
             <span className="h-px flex-1 bg-border" aria-hidden />
             <span className="kicker hidden sm:inline">{c.name}</span>
           </div>
-          {!compact && c.title && <p className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</p>}
+          {!compact && c.title && (heading ? (
+            <p className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</p>
+          ) : (
+            // Every page needs one top-level heading: when a chapter has no heading of its own, its title is that heading.
+            <h1 className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</h1>
+          ))}
           {!compact && c.line && <p className="mt-3 text-lg text-muted-foreground sm:text-xl">{c.line}</p>}
           {(heading || intro) && (
             <div className="mt-10 max-w-3xl space-y-3">

@@ -169,6 +169,7 @@
     "scoreText": "{{score}} of {{total}}",
     "confidenceHeading": "How much do you agree?",
     "ratingsNeeded": "Answer every rating above to continue.",
+    "yearNeeded": "Pick your year group to continue.",
     "scale": [
       "Strongly disagree",
       "Disagree",
