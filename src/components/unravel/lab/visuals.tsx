@@ -86,7 +86,8 @@ export function StatsIllustration() {
   const steps: string[] = M.illustrationSteps;
   const groups: string[] = M.illustrationGroups;
   const A = [5, 7, 8, 10, 11, 12], B = [1, 2, 3, 4, 6, 9];
-  const x = (v: number) => 110 + (v - 1) * 58;
+  // Dots start clear of the "GROUP B" label on the left (it ends near x = 100).
+  const x = (v: number) => 132 + (v - 1) * 56;
   const part = (i: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: reduced ? 0 : i * 0.8 } });
   const mono = { fontFamily: "var(--font-mono)", letterSpacing: 1 } as const;
   const head = (y: number, t: string | undefined) => <text x={20} y={y} fontSize={21} fontWeight={600} fill="var(--foreground)">{t}</text>;
