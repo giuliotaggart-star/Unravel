@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Compass, Menu, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
@@ -90,7 +90,10 @@ export function SiteMap({ onPick, current }: { onPick?: () => void; current?: st
 }
 
 export function SiteHeader() {
-  const path = useRouterState({ select: (s) => s.location.pathname });
+  const livePath = useRouterState({ select: (s) => s.location.pathname });
+  // The built page shell is drawn for the home page. Until React has taken over, draw the header the same
+  // way, so a page opened directly (a refresh mid-lesson, a link to the poll) starts without a mismatch.
+  const path = useHydrated() ? livePath : "/";
   const current = chapters.find((c) => c.to === path);
   const inPractice = !!current;
   const progress = useScrollProgress();
