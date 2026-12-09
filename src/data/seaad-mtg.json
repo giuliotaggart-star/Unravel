@@ -66,7 +66,8 @@
     "progress": "How far down the page you are",
     "next": "Next",
     "skipAhead": "Skip ahead to",
-    "about": "About"
+    "about": "About",
+    "loading": "Loading the page…"
   },
   "nav": {
     "prize": "£50 abstract prize",
@@ -91,6 +92,13 @@
     "brainLabels": {
       "lobe": "Temporal lobe",
       "sample": "Sample: middle temporal gyrus"
+    },
+    "sceneLabels": {
+      "genes": [
+        "Gene A",
+        "Gene B",
+        "Gene C"
+      ]
     }
   },
   "poll": {
@@ -100,7 +108,7 @@
     "introSubtitle": "— known as a literature review",
     "introLine": "A scientific report starts with the background: reviewing what researchers already know. That’s where we begin, before working through the other parts of your report.",
     "introTopic": "Alzheimer’s disease",
-    "topicLine": "First, a 2-minute warm-up poll: six statements and three quick ratings. There are no marks. The answers come at the end of the lesson.",
+    "topicLine": "First, a quick warm-up poll: six statements and three quick ratings. There are no marks. The answers come at the end of the lesson.",
     "startLabel": "Start the warm-up poll",
     "options": {
       "true": "True",
@@ -162,6 +170,7 @@
     "scoreText": "{{score}} of {{total}}",
     "confidenceHeading": "How much do you agree?",
     "ratingsNeeded": "Answer every rating above to continue.",
+    "yearNeeded": "Pick your year group to continue.",
     "scale": [
       "Strongly disagree",
       "Disagree",
@@ -341,7 +350,7 @@
     "resample": "The direction held in {{held}} of 200 reshuffles.",
     "resampleExplain": "If a pattern survives when donors are redrawn at random, it is less likely to rest on one or two people.",
     "exploratoryLabel": "Exploratory result",
-    "teachingNote": "This is a simplified teaching analysis. The published study used more advanced statistics on the same donors.",
+    "teachingNote": "This is a simplified teaching analysis. The published study used more advanced statistics on the same donors. For gene activity, it also left out 11 of the 42 High donors, whose RNA data were of lower quality; every donor is kept here.",
     "abstractTitle": "Your abstract",
     "abstractNote": "Every research paper starts with a summary like this. You just wrote one.",
     "verdicts": {
@@ -572,9 +581,9 @@
     "cardContinue": "Continue",
     "cardHere": "You are here",
     "curious": {
-      "label": "For the curious: the full numbers",
+      "label": "The full numbers for your report",
       "tips": [
-        "Only two things matter for your report here: which way the value moved, and how strong the evidence is. The rest is detail.",
+        "Start with two things: which way the value moved, and how strong the evidence is. Then open the full numbers below. Your Results needs both medians, the number of donors and the p-value.",
         "Strong reports pick the one or two numbers that test the hypothesis. Open the full numbers and decide which ones earn a place in your write-up.",
         "Every number is shown. Your job is to choose: which figures actually test your hypothesis, and which would just pad the report?"
       ]
@@ -2845,7 +2854,7 @@
             false
           ]
         },
-        "published": "The research team reported that excitatory neurons are lost in the later phase of the disease.",
+        "published": "The research team reported that L2/3 IT neurons fall sharply late in the disease, when pathology is high.",
         "publishedUrl": "https://doi.org/10.1038/s41593-024-01774-5",
         "next": "Do the deeper-layer L5 neurons show the same drop?",
         "nextPreset": {
@@ -2853,7 +2862,7 @@
           "metric": "share-neurons",
           "grouping": "adnc"
         },
-        "ageNote": "Age is tangled with pathology: most donors with high pathology are aged 90 or over. Compare donors of the same age and the drop keeps its direction but is no longer clearly significant (aged 78–89: 31.8% vs 24.8%, p = 0.13; aged 90+: 37.6% vs 30.1%, p = 0.059), because each group is small."
+        "ageNote": "Age is tangled with pathology: most donors with high pathology are aged 90 or over. Compare donors of the same age and the drop keeps its direction but is no longer clearly significant (aged 78–89: 31.8% vs 24.8%, p = 0.13; aged 90+: 37.6% vs 30.1%, p = 0.06), because each group is small."
       },
       "abstract": {
         "background": "Alzheimer’s disease damages the connections between brain areas, but not every type of neuron is affected equally.",
@@ -2973,7 +2982,7 @@
             false
           ]
         },
-        "published": "The research team reported a loss of Sst neurons early in the disease.",
+        "published": "The research team reported that Sst neurons fall early in the disease, before plaques and tangles rise steeply.",
         "publishedUrl": "https://doi.org/10.1038/s41593-024-01774-5",
         "next": "Does the Sst share also fall with tau stage?",
         "nextPreset": {
@@ -3094,6 +3103,11 @@
               "reason": "It is exploratory and needs testing in new data."
             },
             {
+              "statement": "The published study left some donors out of its gene-activity comparisons.",
+              "applies": true,
+              "reason": "It dropped 11 of the 42 High donors, whose RNA data were of lower quality. This analysis keeps them, so the numbers can differ."
+            },
+            {
               "statement": "All the donors were the same age.",
               "applies": false,
               "reason": "The donors span three age bands; use the Age band check to see them."
@@ -3103,10 +3117,11 @@
             true,
             true,
             true,
+            true,
             false
           ]
         },
-        "published": "The research team reported that microglia shift into an inflammatory state early in the disease.",
+        "published": "The research team reported that microglia shift into an inflammatory state early in the disease, and that APOE activity in microglia rises late in the disease.",
         "publishedUrl": "https://doi.org/10.1038/s41593-024-01774-5",
         "next": "Is APOE also more active in the brain’s support cells?",
         "nextPreset": {
@@ -3292,18 +3307,18 @@
     "heading": "UCAS and careers",
     "intro": "Nobody is born knowing how university applications work. Here is what people rarely say out loud.",
     "statementHeading": "Writing about a project",
-    "statementIntro": "Admissions tutors want to know what you did and what you learned. “I found it interesting” does not tell them.",
+    "statementIntro": "Admissions tutors want to know what you did and what you learned. “I found it interesting” does not tell them. The example below is made up, and on a different topic on purpose.",
     "weakLabel": "Weak",
-    "weak": "I did an online project about Alzheimer’s and found it interesting.",
+    "weak": "I listened to a podcast about how bees find their way and found it interesting.",
     "strongLabel": "Strong",
-    "strong": "What I did: compared GAD1 levels in Sst inhibitory neurons across tau stages in the SEA-AD atlas. What I found: the median was lower in later stages, but the donor spread overlapped and the test was borderline. What I learned: a trend is not a finding until the spread and the sample size support it.",
+    "strong": "What I did: listened to a podcast on bee navigation, then read the study it mentioned. What I noticed: the bees were tested in one field, on one day. What I learned: to ask how far a result stretches before I repeat it.",
     "statementWhy": [
-      "It names the data and the method.",
-      "It says exactly what was analysed.",
+      "It says exactly what was done.",
+      "It notices a limit in the evidence.",
       "It ends on a skill, not a feeling."
     ],
     "statementWhyHeading": "Why the strong one works",
-    "statementWarning": "Do not copy these notes. UCAS checks every application for matching text. Write about what you actually did, in your own words.",
+    "statementWarning": "Do not copy these notes, or anyone else’s wording. UCAS checks every application for matching text. Use the same three steps (what I did, what I noticed, what I learned) on your own project, in your own words.",
     "compHeading": "Beyond medicine: what is computational biology?",
     "comp": [
       "Biomedical research is not only lab coats and pipettes. A lot of it happens on a computer.",
@@ -3323,12 +3338,12 @@
   },
   "teachers": {
     "heading": "For teachers",
-    "intro": "A free 50-minute workshop on Alzheimer’s disease and gene expression for Year 12 and 13, built on real research data.",
+    "intro": "A free 50-minute workshop for Year 12 and 13 that teaches students to write up scientific research, using real data on Alzheimer’s disease.",
     "valueHeading": "No preparation, nothing to install",
     "value": [
       "Runs in the browser on a school Chromebook. No accounts. Nothing to install.",
       "Open each page once before the lesson so it is ready if the Wi-Fi drops.",
-      "One lesson: warm-up poll, the science, the data, the lab, then the exit poll.",
+      "One lesson: warm-up poll, the science, the data, the lab, a short write-up, then the exit poll. A 90-minute masterclass plan is in the teacher pack.",
       "The abstract prize is optional follow-up work."
     ],
     "curriculumHeading": "Curriculum links",
@@ -3479,7 +3494,7 @@
   },
   "explore": {
     "heading": "Ask your own question",
-    "intro": "Pick your own data from our bioinformatic tool and build your own report!",
+    "intro": "Pick your own question, test it on the same real data, and write up what you find.",
     "steps": [
       "Pick a starting track",
       "Shape your question",
@@ -3554,7 +3569,7 @@
       "id": "cells-disease",
       "myth": "\"Dementia is just part of getting old.\"",
       "headline": "Alzheimer’s is a physical disease of brain cells.",
-      "body": "Your brain works because billions of [[neurons]] pass signals to each other. In Alzheimer’s disease, neurons slowly **stop working, lose their connections and die**. Changes in the brain can start many years before any symptoms show (Bateman et al. 2012). ==Pathologists can see this damage under a microscope and grade it==, from **Not AD** (AD is short for **Alzheimer’s disease**) to **High**. That grade is called the [[pathology level]].",
+      "body": "Your brain works because billions of [[neurons]] pass signals to each other. In Alzheimer’s disease, neurons slowly **stop working, lose their connections and die**. Changes in the brain can start many years before any symptoms show: a study of an inherited form found them 15 to 25 years early (Bateman et al. 2012). ==Pathologists can see this damage under a microscope and grade it==, from **Not AD** (AD is short for **Alzheimer’s disease**) to **High**. That grade is called the [[pathology level]].",
       "graphic": {
         "levels": [
           "Not AD",
@@ -3562,7 +3577,13 @@
           "Intermediate",
           "High"
         ],
-        "note": "Illustration, not data"
+        "note": "Illustration, not data",
+        "legend": [
+          "Neuron",
+          "Amyloid plaque (between neurons)",
+          "Tau tangle (inside a neuron)",
+          "Immune cell (microglia)"
+        ]
       },
       "knot": {
         "label": "Unravel this",
@@ -3579,7 +3600,7 @@
           }
         ]
       },
-      "alt": "A network of neurons. As the pathology level rises, links fade, neurons dim and immune cells gather."
+      "alt": "A network of neurons. As the pathology level rises, links fade, neurons dim and fill with tangles, plaques appear between them and immune cells gather."
     },
     {
       "id": "cells",
@@ -3619,7 +3640,7 @@
         "title": "Why does this matter?",
         "body": "If you only measure the brain as a whole, a big loss in one small group of cells can vanish into the average. You will meet three of these cell types again in the lab."
       },
-      "alt": "Four labelled groups of cells: excitatory neurons with long links, inhibitory neurons with short blunt links, branching immune cells, and wrapping support cells."
+      "alt": "Four cards, each with a drawing: excitatory neurons with a long outgoing fibre, a bushy inhibitory neuron ending on its neighbour, finely branched immune cells, and support cells, one touching a blood vessel and one wrapping fibres in myelin."
     },
     {
       "id": "one-at-a-time",
@@ -3644,27 +3665,27 @@
   "dataSteps": [
     {
       "caption": "**{{donorTotal}} people** donated their brains to research after they died.",
-      "alt": "A side view of the brain."
+      "alt": "A side view of the brain, beside one dot for each of the donors."
     },
     {
       "caption": "Pathologists graded each brain’s [[pathology level]]: **Not AD** (no Alzheimer’s disease), **Low, Intermediate** or **High**.",
-      "alt": "Four columns, one for each pathology level, filling with the real number of donors."
+      "alt": "The donors' dots sorted into four columns, one for each pathology level, with the real number in each."
     },
     {
       "caption": "Scientists took a small piece from one region, the [[middle temporal gyrus]].",
-      "alt": "A small block lifts out of the temporal lobe."
+      "alt": "The middle fold of the temporal lobe is marked on the brain. A lens shows the layers of cells in the sample."
     },
     {
       "caption": "They separated the tissue into single cell [[nuclei]].",
-      "alt": "The block breaks into individual nuclei."
+      "alt": "A block of tissue breaks up into separate cell nuclei."
     },
     {
       "caption": "For each nucleus, they counted the [[mRNA]] messages: which genes were switched on.",
-      "alt": "One nucleus opens to show short strands being counted."
+      "alt": "One nucleus, enlarged, with short mRNA strands inside. Beside it, a count of the strands from three genes."
     },
     {
       "caption": "==Add up one person’s cells and you get one dot on a chart.==",
-      "alt": "The nuclei gather into a single dot that drops on to a chart."
+      "alt": "The nuclei gather into a single dot that lands on a chart, beside the dots of other donors."
     }
   ],
   "about": {
@@ -3679,7 +3700,7 @@
         "body": "Early exposure to how scientists analyse real dementia data."
       }
     ],
-    "cta": "Practice now",
+    "cta": "Practise now",
     "headingLead": "Bridging the gap to university research",
     "pathHeading": "Your report, step by step",
     "skipHeading": "Or skip ahead",
@@ -3720,7 +3741,7 @@
         "points": [
           "84 donated human brains from the Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD)",
           "Gene activity measured inside single cells",
-          "Real published numbers, not a toy simulation"
+          "Real research data, not a toy simulation"
         ]
       },
       {
@@ -3758,7 +3779,7 @@
       },
       {
         "title": "Ready for Masterclasses and classrooms",
-        "text": "Runs in one 60–90 minute session or at your own pace."
+        "text": "Runs as a 50-minute lesson, a 90-minute masterclass, or at your own pace."
       }
     ]
   },
@@ -3906,8 +3927,12 @@
     "numbered": "Numbered list",
     "heading2": "Heading",
     "clear": "Clear",
+    "cleared": "Report cleared.",
+    "undo": "Undo",
     "copy": "Copy text",
     "back": "Back to Solo explore",
+    "toLab": "Back to the lab",
+    "toExit": "In a lesson? Finish with the exit poll",
     "words": "{{count}} words"
   },
   "background": {
@@ -3984,7 +4009,7 @@
     "kicker": "PRIVACY",
     "title": "Privacy notice",
     "intro": "What this site collects, why, and how to ask for it to be deleted. Written for students aged 13 and over, their parents and teachers.",
-    "updated": "Last updated 20 November 2026",
+    "updated": "Last updated 6 December 2026",
     "sections": [
       {
         "heading": "Who we are",
@@ -4016,7 +4041,7 @@
       {
         "heading": "Other services",
         "body": [
-          "The site's fonts are loaded from Google Fonts, which receives your device's IP address. Google's own privacy policy applies."
+          "The site loads nothing from other websites: its fonts, pictures and data are all part of the site itself. The only outside services are the two described above: the poll collection sheet, if switched on, and the competition entry form, which opens on another website."
         ]
       },
       {
@@ -4283,6 +4308,144 @@
           ]
         }
       }
-    ]
+    ],
+    "feedback": {
+      "button": "Check my report",
+      "heading": "Feedback on your report",
+      "intro": "A quick check of each part against what university writing guides ask for. One thing you did well, and up to two things to try next.",
+      "note": "This check runs on your device: nothing you write is sent anywhere, and nothing is written for you. It looks for the parts of a scientific report. It cannot judge whether your science is right, so use it as a prompt, then ask a teacher.",
+      "progress": "{{written}} of {{total}} parts started · {{words}} words",
+      "status": {
+        "empty": "Not started",
+        "started": "Keep going",
+        "solid": "Looks complete"
+      },
+      "emptyTip": "Nothing here yet. Open this part in the writing guide for a way to start.",
+      "untitled": "Text above your first heading",
+      "overallHeading": "Across the whole report",
+      "again": "Check again",
+      "hide": "Hide feedback",
+      "goodLabel": "Done well",
+      "fixLabel": "Try next",
+      "sources": "The checks follow published university guides to scientific report writing, including the University of Sheffield (lab reports), Trinity College Dublin (IMRAD structure), the University of North Carolina Writing Center (scientific reports), the University of Western Australia (lab reports) and the University of Vermont (lab reports).",
+      "rules": {
+        "title.subject": {
+          "good": "Your title names what you studied.",
+          "fix": "Name the cell type or gene, and say it is about Alzheimer’s pathology or the donors."
+        },
+        "title.short": {
+          "fix": "Cut the title to one line: about 15 words."
+        },
+        "title.statement": {
+          "fix": "Write the title as a statement, not a question."
+        },
+        "abstract.result": {
+          "good": "Your abstract gives a real number.",
+          "fix": "Add your key numbers: both medians and the p-value."
+        },
+        "abstract.length": {
+          "fix": "Aim for 40 to 150 words: one or two sentences each for background, aim, result and conclusion."
+        },
+        "abstract.aim": {
+          "fix": "Say what you tested: “We tested whether …”."
+        },
+        "abstract.conclusion": {
+          "fix": "End with what the result suggests, in careful words."
+        },
+        "intro.source": {
+          "good": "You backed up a fact with its source.",
+          "fix": "Back up at least one fact with its source, like this: (Gabitto et al. 2024)."
+        },
+        "intro.gap": {
+          "fix": "Say what is still not known. That gap is the reason for your study."
+        },
+        "intro.question": {
+          "fix": "Finish the introduction with the question your study asks."
+        },
+        "intro.topic": {
+          "fix": "Go from general to specific: the disease first, then the cells you studied."
+        },
+        "aims.direction": {
+          "good": "Your hypothesis names a direction.",
+          "fix": "Give your prediction a direction: higher, lower or no different."
+        },
+        "aims.groups": {
+          "fix": "Name the two groups you compared, for example Not AD donors and High donors."
+        },
+        "aims.predict": {
+          "fix": "State it as a prediction made before you looked: “We predicted that …”."
+        },
+        "methods.donors": {
+          "good": "You said how many donors were studied.",
+          "fix": "Say how many donors were in the study, and how many in each group."
+        },
+        "methods.test": {
+          "fix": "Name the statistical test you used to compare the groups."
+        },
+        "methods.past": {
+          "fix": "Write the methods in the past tense: say what was done."
+        },
+        "methods.oneValue": {
+          "fix": "Explain why each donor counts once, not each cell."
+        },
+        "results.numbers": {
+          "good": "You reported the medians.",
+          "fix": "Report the median for each group, as numbers."
+        },
+        "results.units": {
+          "fix": "Give every number its unit, for example % of neurons or counts per million."
+        },
+        "results.p": {
+          "fix": "Add the p-value from the test, like this: p = 0.08."
+        },
+        "results.n": {
+          "fix": "Say how many donors were in each group."
+        },
+        "results.noMeaning": {
+          "fix": "Save what the result means for the Discussion. Here, say only what the data shows."
+        },
+        "results.figure": {
+          "fix": "Point the reader to your chart: “as shown in Figure 1”."
+        },
+        "discussion.verdict": {
+          "good": "You said whether your hypothesis was supported.",
+          "fix": "Start by saying whether the data supported your hypothesis."
+        },
+        "discussion.limit": {
+          "fix": "Name one limitation: something the data cannot tell you."
+        },
+        "discussion.careful": {
+          "fix": "Use careful words. The data “suggests” or “is linked to”; it does not “prove”."
+        },
+        "discussion.next": {
+          "fix": "Finish with a next step: one study that would test your result."
+        },
+        "discussion.cause": {
+          "fix": "Your data shows a link, not a cause. Each brain was measured once, after death."
+        },
+        "references.complete": {
+          "good": "Your reference gives the details a reader needs.",
+          "fix": "Give authors, year, journal and a link for each source."
+        },
+        "references.matched": {
+          "fix": "A source you cite in the text is missing from this list."
+        },
+        "any.starter": {
+          "fix": "This still has the gaps from a sentence starter. Finish it in your own words."
+        },
+        "any.overclaim": {
+          "fix": "You used a word like “proves” or “definitely”. One study rarely proves anything: try “suggests”."
+        },
+        "any.longSentence": {
+          "fix": "One sentence runs past 40 words. Split it in two."
+        },
+        "any.headings": {
+          "fix": "Some text sits above your first heading. Move it under the part it belongs to."
+        },
+        "any.complete": {
+          "good": "Every part is there, with numbers, limits and sources. Read it aloud once, then ask a teacher to read it."
+        }
+      }
+    }
   }
 }

@@ -7,6 +7,19 @@
 - Privacy notice: state how long entries and poll rows are kept
 
 ## Done
+- Dress rehearsal on 9 December (Chromebook, phone and desktop sizes, a slow connection, a refresh mid-lab, device storage refused, wifi cut as the poll is sent): every level of the lab, the report writer and both polls run with no errors and no dead ends
+- Found and fixed in that rehearsal: nine colours outside the sRGB range (the Level 2 card turned yellow when faded without GPU drawing); an error on every page opened directly; a blank page while loading on slow wifi; Clear wiping a report with no undo; Back links too small to tap; the poll looping when device storage is refused; a poll row lost if the wifi dropped as it was sent; no way from the report writer to the exit poll; a results tip that called the report's numbers "detail"
+- Poll analysis (`tools/poll-analysis/`): the sheet's export in, a one-page summary with four figures out, tested on made-up rows
+- Browser-tab icon is now an Unravel mark; it was the Imperial wordmark, which the project's own rule keeps off the site until permission is confirmed
+- Journey checked end to end in a browser at desktop and phone width (poll, background, data, lab, report writer, exit poll): no errors, no sideways scrolling, and the only request that leaves the site is the anonymous poll row
+- Warm-up poll asks for the year group before sending, so class results can be compared; every chapter page now has a top-level heading for screen readers
+- AI writing tutor: written up as a specification only (`tools/ai-tutor/SPEC.md`), not built, with the reasons and the decisions it needs
+- Deploys fixed: the site address now follows the repository's name (it broke when the repo was renamed to Unravel), and the install step no longer fails when Lovable bumps a dependency
+- Fonts ship with the site, so no page loads anything from another website; privacy notice updated to match
+- New hand-drawn illustrations: side view of the brain with the middle temporal gyrus marked, a lens on the cortical layers, nuclei, an opened nucleus with mRNA, and each cell type with its real shape; the data walkthrough shows one dot per donor
+- Report writer: "Check my report" gives private, on-device feedback on each part (one thing done well, up to two to try next); nothing is sent anywhere and nothing is written for the student
+- Accuracy pass against Gabitto et al. (2024): published-study lines made exact, a limitation added that the paper left 11 High donors out of its gene-activity comparisons, age-note p-value matched to the site's own test
+- UCAS page: the worked example is now a made-up, unrelated topic, so there is nothing on-topic to copy
 - Contact: Giulio (Founder) and Solly (Co-founder) side by side with a shared mission; Solly’s photo space awaits upload.
 - Lesson opening: reviewing a topic first, six report parts, an Alzheimer’s-only topic spotlight and a warm-up poll button
 - Contact email is now the project inbox unravel.outreach@gmail.com everywhere (contact page, teachers, privacy, terms)

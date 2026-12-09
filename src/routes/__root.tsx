@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "@/components/unravel/Shell";
 import { Toaster } from "@/components/ui/sonner";
+import { ui } from "@/lib/unravel/data";
+import { flushPolls } from "@/lib/unravel/poll";
 
 function NotFoundComponent() {
   return (
@@ -69,19 +71,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Unravel — a taste of university science" },
-      { name: "description", content: "A free research simulation for UK A-level students, built on real SEA-AD brain-cell data." },
+      { name: "description", content: "A free, interactive research project on dementia that teaches students to write up scientific research, using real data from donated brain tissue." },
       { name: "author", content: "Unravel" },
       { name: "theme-color", content: "#FBFBFA" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400..600&family=Plus+Jakarta+Sans:wght@400..800&display=swap",
-      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.png`, type: "image/png" },
     ],
@@ -108,12 +104,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // A poll row that could not be sent (the wifi dropped) goes again when a page loads or the connection returns.
+  useEffect(() => {
+    void flushPolls();
+    const again = () => void flushPolls();
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main id="content" className="flex-1">
+        <main id="content" className="flex-1" data-loading={ui("loading")}>
           <Outlet />
         </main>
         <SiteFooter />

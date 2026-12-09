@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Unravel — University research for A-level students" },
-      { name: "description", content: "Unravel offers a simplified university report in biology, specifically bioinformatics." },
+      { name: "description", content: "Unravel is a free, interactive research project on dementia that teaches students to write up scientific research, using real data from donated brain tissue." },
       { property: "og:title", content: "About Unravel" },
       { property: "og:description", content: "Bridging the gap between A-level and university research." },
       { property: "og:type", content: "website" },

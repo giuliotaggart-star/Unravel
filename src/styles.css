@@ -1,17 +1,23 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ * Keep every @import in this top block. Web fonts are bundled with the site (Fontsource, SIL OFL 1.1)
+ * so no page makes a request to another website, and the fonts still load on school networks.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource/dm-mono/latin-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
+@import "@fontsource/bagel-fat-one/latin-400.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --font-brand: "Bagel Fat One", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-brand: "Bagel Fat One", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif;
   --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -92,29 +98,32 @@
   --secondary-foreground: oklch(0.208 0.04 265.8);
   --muted: oklch(0.968 0.007 247.9);
   --muted-foreground: oklch(0.47 0.037 257.3);      /* slate, AA on white */
-  --accent: oklch(0.962 0.018 272.3);
+  --accent: oklch(0.9619 0.0174 271.81);
   --accent-foreground: oklch(0.208 0.04 265.8);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.5834 0.2387 28.51);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.5);               /* #E2E8F0 */
   --input: oklch(0.929 0.013 255.5);
   --ring: oklch(0.585 0.204 277.1);
 
   --coral: oklch(0.642 0.17 27.5);                  /* #E15B50, data markers */
-  --coral-soft: oklch(0.969 0.02 23.7);
+  /* Every colour here stays inside the range a standard screen can show (sRGB). A value even slightly
+     outside it can flip to the wrong colour (lavender turned bright yellow) when the element is faded on
+     browsers that draw without the graphics chip, as some school laptops do. */
+  --coral-soft: oklch(0.966 0.0161 25.18);
   --coral-ink: oklch(0.53 0.17 27.5);
   --peri: oklch(0.52 0.22 288);                     /* rich violet */
-  --peri-soft: oklch(0.955 0.03 290);               /* pastel lavender */
+  --peri-soft: oklch(0.9534 0.0233 291.34);               /* pastel lavender */
   --peri-ink: oklch(0.42 0.18 288);
   /* "go": the one colour that always means "this is your next move" — deep purple */
   --go: oklch(0.38 0.16 290);                       /* purple-900 */
-  --go-soft: oklch(0.95 0.03 290);
+  --go-soft: oklch(0.949 0.0255 290.82);
   --go-ink: oklch(0.34 0.14 290);
   --go-foreground: oklch(0.98 0.01 290);
   /* gold: always and only the competition — metallic amber */
   --gold: oklch(0.82 0.15 85);
-  --gold-soft: oklch(0.965 0.05 92);
-  --gold-ink: oklch(0.42 0.1 75);
+  --gold-soft: oklch(0.9643 0.0498 92.98);
+  --gold-ink: oklch(0.4211 0.0908 70.43);
   --good: oklch(0.56 0.12 160);
   --good-soft: oklch(0.965 0.03 160);
 
@@ -132,8 +141,8 @@
   --chart-1: var(--peri);
   --chart-2: var(--coral);
   --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.8294 0.1711 81.41);
+  --chart-5: oklch(0.771 0.1726 65.26);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.208 0.04 265.8);
   --sidebar-primary: oklch(0.208 0.04 265.8);
@@ -227,3 +236,20 @@
 .report-editor ol { list-style: decimal; padding-left: 1.5rem; }
 .report-editor h2 { font-size: 1.5rem; font-weight: 700; margin: 0.75rem 0 0.25rem; }
 .report-editor p, .report-editor div { margin: 0.25rem 0; }
+
+/* While the page's code is still arriving (slow school wifi, a refresh mid-lesson), say so instead of
+   showing an empty page. It waits a second, so a normal load never flashes it. The words come from the
+   data file through the data-loading attribute. */
+main#content:not(:has(> :not(script)))::before {
+  content: attr(data-loading);
+  display: block;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  animation: loading-hint 0.3s 1s both;
+}
+@keyframes loading-hint {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

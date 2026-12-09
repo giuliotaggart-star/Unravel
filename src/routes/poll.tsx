@@ -78,10 +78,12 @@ function PollPage() {
   const reduced = useReducedMotion();
 
   const ratingsDone = poll.confidence.every((c: { id: string }) => conf[c.id] != null);
+  // The year group is one tap and is what lets a class's answers be compared, so it is asked for before sending.
+  const formDone = ratingsDone && year !== "";
 
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!ratingsDone) return;
+    if (!formDone) return;
     const row: StartPoll = { kind: "start", at: new Date().toISOString(), anonId: anonId(), classCode: code.trim().slice(0, 24), year, answers: { ...answers }, conf: { ...conf }, score: scoreOf(items, answers) };
     setSubmitted(row);
     sendPoll(row);
@@ -131,12 +133,12 @@ function PollPage() {
               )}
               {pollEndpointOn() && <p className="text-sm text-muted-foreground">{poll.privacyShared}</p>}
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <button type="button" onClick={() => setPhase("ask")} className="inline-flex items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
+                <button type="button" onClick={() => setPhase("ask")} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
                   <ArrowLeft className="size-4" /> {poll.backLabel}
                 </button>
-                <Button type="submit" variant="go" size="pill" className="h-12 px-8" disabled={!ratingsDone} aria-describedby={ratingsDone ? undefined : "ratings-needed"}>{poll.submitLabel}</Button>
+                <Button type="submit" variant="go" size="pill" className="h-12 px-8" disabled={!formDone} aria-describedby={formDone ? undefined : "ratings-needed"}>{poll.submitLabel}</Button>
               </div>
-              {!ratingsDone && <p id="ratings-needed" className="text-right text-sm text-muted-foreground">{poll.ratingsNeeded}</p>}
+              {!formDone && <p id="ratings-needed" className="text-right text-sm text-muted-foreground">{ratingsDone ? poll.yearNeeded : poll.ratingsNeeded}</p>}
             </motion.form>
           )}
         </div>

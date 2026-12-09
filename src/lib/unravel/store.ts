@@ -4,20 +4,31 @@ import { useCallback, useEffect, useState } from "react";
 const PREFIX = "unravel.";
 const EVT = "unravel-store";
 
+/* Some locked-down devices refuse device storage altogether (for example Safari with all cookies blocked).
+   The lesson then keeps its place in memory until the tab is closed or reloaded, so the polls still pair up
+   and a sent poll still shows as sent. */
+const memory = new Map<string, string>();
+
 export const store = {
   get<T>(k: string): T | null {
+    let raw: string | null;
     try {
-      const raw = localStorage.getItem(PREFIX + k);
+      raw = localStorage.getItem(PREFIX + k);
+    } catch {
+      raw = memory.get(k) ?? null;
+    }
+    try {
       return raw ? (JSON.parse(raw) as T) : null;
     } catch {
       return null;
     }
   },
   set(k: string, v: unknown) {
+    const raw = JSON.stringify(v);
     try {
-      localStorage.setItem(PREFIX + k, JSON.stringify(v));
+      localStorage.setItem(PREFIX + k, raw);
     } catch {
-      /* storage blocked: carry on in memory */
+      memory.set(k, raw);
     }
     window.dispatchEvent(new CustomEvent(EVT, { detail: k }));
   },
@@ -25,7 +36,7 @@ export const store = {
     try {
       localStorage.removeItem(PREFIX + k);
     } catch {
-      /* nothing to clear */
+      memory.delete(k);
     }
     window.dispatchEvent(new CustomEvent(EVT, { detail: k }));
   },

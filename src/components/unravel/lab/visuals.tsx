@@ -1,65 +1,63 @@
 import { motion } from "framer-motion";
+import { CellG } from "@/components/unravel/illustrations";
 import { cellColourVar, LUI } from "@/lib/unravel/data";
 import type { LabStats } from "@/lib/unravel/stats";
 import { useReducedMotion } from "@/lib/unravel/store";
 import type { CaseStudy } from "@/lib/unravel/types";
 
-const tri = (x: number, y: number, s = 11) => `M${x} ${y - s} L${x + s * 0.9} ${y + s * 0.7} L${x - s * 0.9} ${y + s * 0.7} Z`;
-
-/** Step 1: the cell type in context, drawn once on a quiet grid. */
+/** Step 1: the cell type in its place, drawn among its neighbours in the layers of the cortex. */
 export function IntroVisual({ cs }: { cs: CaseStudy }) {
-  const reduced = useReducedMotion();
   const cell = cs.views[0]!.cellType;
   const col = cellColourVar(cell);
-  const draw = (i: number) => ({ initial: { pathLength: reduced ? 1 : 0 }, animate: { pathLength: 1 }, transition: { duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 0.2 + i * 0.12, ease: [0.65, 0, 0.35, 1] as const } });
-  const grey = "color-mix(in oklab, var(--foreground) 22%, transparent)";
-  const pyramids: [number, number][] = [[60, 70], [150, 110], [240, 60], [330, 120], [90, 190], [200, 210], [310, 200], [380, 60]];
+  const grey = "var(--muted-foreground)";
+  const place = (x: number, y: number, k: number) => `translate(${x} ${y}) scale(${k})`;
   return (
     <svg viewBox="0 0 440 280" className="h-full w-full" role="img" aria-label={cs.plainTitle}>
       {[0, 1, 2, 3, 4, 5].map((i) => (
-        <rect key={i} x={0} y={i * 46 + 4} width={440} height={44} fill="var(--foreground)" fillOpacity={i % 2 ? 0.015 : 0.035} rx={6} />
+        <rect key={i} x={0} y={i * 46 + 2} width={440} height={45} fill="var(--peri)" fillOpacity={i % 2 ? 0.03 : 0.065} rx={6} />
       ))}
       {cs.id === "sst" && (
         <>
-          {pyramids.map(([x, y], i) => <path key={i} d={tri(x, y)} fill={grey} />)}
-          {[[110, 140], [270, 150], [190, 100], [360, 220]].map(([x, y], i) => (
-            <g key={i}>
-              {[[-34, -16], [30, -26], [26, 24], [-28, 26]].map(([dx, dy], j) => (
-                <motion.path key={j} d={`M${x} ${y} L${x! + dx! * 0.8} ${y! + dy! * 0.8}`} stroke={col} strokeWidth={5} strokeLinecap="round" fill="none" {...draw(i * 4 + j)} />
-              ))}
-              <motion.circle cx={x} cy={y} r={11} fill={col} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: reduced ? 0 : 0.1 + i * 0.12 }} style={{ transformOrigin: `${x}px ${y}px` }} />
-            </g>
+          {([[70, 150, 0.8], [176, 196, 0.85], [286, 148, 0.8], [384, 206, 0.8], [228, 96, 0.7]] as const).map(([x, y, k], i) => (
+            <g key={i} transform={place(x, y, k)}><CellG kind="pyramidal" colour={grey} seed={i + 40} dim axon={false} /></g>
+          ))}
+          {([[122, 116, 62], [232, 180, -40], [338, 110, 118], [46, 224, 20]] as const).map(([x, y, rot], i) => (
+            <g key={i} transform={`${place(x, y, 0.95)} rotate(${rot})`}><CellG kind="interneuron" colour={col} seed={i + 3} delay={i * 0.15} /></g>
           ))}
         </>
       )}
       {cs.id === "microglia" && (
         <>
-          {pyramids.map(([x, y], i) => <path key={i} d={tri(x, y, 9)} fill={grey} />)}
-          {[[150, 160], [300, 90]].map(([x, y], i) => (
+          {([[64, 96, 0.75], [170, 70, 0.75], [300, 92, 0.75], [396, 150, 0.75], [110, 214, 0.75], [250, 226, 0.75]] as const).map(([x, y, k], i) => (
+            <g key={i} transform={place(x, y, k)}><CellG kind="pyramidal" colour={grey} seed={i + 50} dim axon={false} /></g>
+          ))}
+          {[[176, 156], [330, 196]].map(([x, y], i) => (
             <g key={i}>
-              {Array.from({ length: 7 }, (_, j) => <circle key={j} cx={x! + Math.cos(j) * 12} cy={y! + Math.sin(j * 1.7) * 10} r={6} fill="var(--foreground)" fillOpacity={0.28} />)}
+              <circle cx={x} cy={y} r={20} fill="var(--foreground)" fillOpacity={0.07} />
+              <circle cx={x} cy={y} r={13} fill="var(--foreground)" fillOpacity={0.16} />
+              {Array.from({ length: 12 }, (_, j) => {
+                const a = (j * 137.5 * Math.PI) / 180;
+                return <line key={j} x1={x!} y1={y!} x2={x! + Math.cos(a) * (8 + (j % 4) * 2.5)} y2={y! + Math.sin(a) * (8 + (j % 4) * 2.5)} stroke="var(--foreground)" strokeOpacity={0.3} strokeWidth={1.2} strokeLinecap="round" />;
+              })}
             </g>
           ))}
-          {[[110, 130], [190, 190], [170, 120], [260, 70], [340, 110], [290, 140]].map(([x, y], i) => (
-            <g key={i}>
-              {[20, 90, 160, 230, 300].map((a, j) => {
-                const r = (a * Math.PI) / 180;
-                return <motion.path key={j} d={`M${x} ${y} L${x! + Math.cos(r) * 22} ${y! + Math.sin(r) * 22} l ${Math.cos(r + 0.7) * 8} ${Math.sin(r + 0.7) * 8}`} stroke={col} strokeWidth={2.5} strokeLinecap="round" fill="none" {...draw(i * 2 + j * 0.3)} />;
-              })}
-              <circle cx={x} cy={y} r={6.5} fill={col} />
-            </g>
+          {([[142, 132], [212, 150], [168, 192], [300, 172], [356, 220], [366, 168], [60, 166], [258, 60]] as const).map(([x, y], i) => (
+            <g key={i} transform={place(x, y, 0.72)}><CellG kind="microglia" colour={col} seed={i + 7} delay={i * 0.08} /></g>
           ))}
         </>
       )}
       {cs.id === "layers" && (
         <>
-          {[[80, 200], [200, 230], [330, 210], [140, 170], [380, 250]].map(([x, y], i) => <path key={i} d={tri(x!, y!)} fill={grey} />)}
-          {[[60, 80], [150, 70], [250, 90], [350, 75]].map(([x, y], i) => (
+          {([[90, 214, 0.9], [214, 236, 0.9], [330, 218, 0.9], [150, 184, 0.75]] as const).map(([x, y, k], i) => (
+            <g key={i} transform={place(x, y, k)}><CellG kind="pyramidal" colour={grey} seed={i + 60} dim axon={false} /></g>
+          ))}
+          {([[56, 98], [150, 88], [246, 104], [338, 92]] as const).map(([x, y], i) => (
             <g key={i}>
-              <motion.path d={`M${x} ${y} C ${x! + 60} ${y! - 60}, ${x! + 120} ${y! + 40}, ${x! + 190 > 430 ? 430 : x! + 190} ${y! - 10}`} stroke={col} strokeWidth={2.5} strokeLinecap="round" fill="none" {...draw(i)} />
-              <path d={tri(x!, y!, 12)} fill={col} />
+              <path d={`M${x} ${y + 10} C ${x} ${y + 34}, ${x + 30} ${y + 44}, ${x + 70} ${y + 40} S ${Math.min(430, x + 170)} ${y + 24}, 436 ${y + 30 + i * 6}`} fill="none" stroke={col} strokeOpacity={0.55} strokeWidth={1.6} strokeLinecap="round" />
+              <g transform={place(x, y, 0.82)}><CellG kind="pyramidal" colour={col} seed={i + 12} delay={i * 0.12} axon={false} /></g>
             </g>
           ))}
+          <path d="M428 122 l8 6 l-8 6 M428 134 l8 6 l-8 6" fill="none" stroke={col} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
     </svg>
@@ -88,7 +86,8 @@ export function StatsIllustration() {
   const steps: string[] = M.illustrationSteps;
   const groups: string[] = M.illustrationGroups;
   const A = [5, 7, 8, 10, 11, 12], B = [1, 2, 3, 4, 6, 9];
-  const x = (v: number) => 110 + (v - 1) * 58;
+  // Dots start clear of the "GROUP B" label on the left (it ends near x = 100).
+  const x = (v: number) => 132 + (v - 1) * 56;
   const part = (i: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: reduced ? 0 : i * 0.8 } });
   const mono = { fontFamily: "var(--font-mono)", letterSpacing: 1 } as const;
   const head = (y: number, t: string | undefined) => <text x={20} y={y} fontSize={21} fontWeight={600} fill="var(--foreground)">{t}</text>;

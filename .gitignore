@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Poll analysis: made-up test rows and any summaries are generated, never committed (a summary can hold real answers)
+tools/poll-analysis/MADE-UP-*.csv
+poll-summary*/
+pilot-*/

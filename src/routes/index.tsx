@@ -10,9 +10,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Unravel — A taste of university science" },
-      { name: "description", content: "A free research simulation for UK A-level students, starting with Alzheimer's and dementia." },
+      { name: "description", content: "A free, interactive research project on dementia. Handle real data from donated brain tissue and learn to write up your findings the way a university scientist would." },
       { property: "og:title", content: "Unravel — A taste of university science" },
-      { property: "og:description", content: "A free research simulation that eases A-level students into real university science." },
+      { property: "og:description", content: "Explore how researchers study dementia, analyse real data and learn to write up scientific research." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

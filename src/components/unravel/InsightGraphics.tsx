@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useId, useState } from "react";
+import { CellG, CellPortrait } from "@/components/unravel/illustrations";
 import { cellColourVar, cellOf, label } from "@/lib/unravel/data";
 import { useReducedMotion } from "@/lib/unravel/store";
 import { cn } from "@/lib/utils";
@@ -79,114 +80,109 @@ export function GfxSymptoms({ g }: { g: any }) {
   );
 }
 
-/* 2 · as the pathology level rises, links fade, neurons dim and immune cells gather */
-const NEURONS = [[60, 70], [150, 40], [250, 80], [340, 50], [90, 170], [200, 150], [310, 170], [140, 250], [260, 250], [370, 240]] as const;
+/* 2 · as the pathology level rises, links fade, neurons dim, plaques and tangles build up and immune cells gather */
+const NEURONS = [[62, 78], [150, 52], [250, 86], [342, 58], [92, 176], [202, 158], [312, 176], [142, 258], [262, 256], [372, 244]] as const;
 const LINKS = [[0, 1], [1, 2], [2, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 5], [5, 6], [4, 7], [5, 7], [5, 8], [6, 8], [6, 9], [7, 8], [8, 9], [2, 6], [1, 4]] as const;
+const PLAQUES = [[206, 104], [118, 128], [298, 124], [226, 210], [352, 204], [70, 228]] as const;
+const GLIA = [[186, 82], [232, 122], [100, 104], [320, 100], [250, 196], [336, 226], [50, 204], [136, 148]] as const;
+function Plaque({ x, y, r = 13 }: { x: number; y: number; r?: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r + 5} fill="var(--coral)" fillOpacity={0.12} />
+      <circle cx={x} cy={y} r={r} fill="var(--coral)" fillOpacity={0.3} />
+      {Array.from({ length: 14 }, (_, i) => {
+        const a = (i * 137.5 * Math.PI) / 180, k = 0.35 + ((i * 7) % 5) / 8;
+        return <line key={i} x1={x + Math.cos(a) * r * 0.15} y1={y + Math.sin(a) * r * 0.15} x2={x + Math.cos(a) * r * k * 1.25} y2={y + Math.sin(a) * r * k * 1.25} stroke="var(--coral-ink)" strokeOpacity={0.75} strokeWidth={1.3} strokeLinecap="round" />;
+      })}
+      <circle cx={x} cy={y} r={r * 0.32} fill="var(--coral-ink)" fillOpacity={0.8} />
+    </g>
+  );
+}
+const Tangle = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <path d={`M${x - 5 * s} ${y - 3 * s} q ${2.5 * s} ${-5 * s} ${5 * s} 0 t ${5 * s} 0 M${x - 5 * s} ${y + 3 * s} q ${2.5 * s} ${5 * s} ${5 * s} 0 t ${5 * s} 0`} fill="none" stroke="var(--coral-ink)" strokeWidth={2 * s} strokeLinecap="round" />
+);
 export function GfxCellsDisease({ g }: { g: any }) {
   const levels: string[] = g.levels;
+  const legend: string[] = g.legend ?? [];
   const [lv, setLv] = useState(levels[0]!);
   const k = levels.indexOf(lv);
   const t = k / Math.max(1, levels.length - 1);
   const reduced = useReducedMotion();
   const tr = { duration: reduced ? 0 : 0.6 };
+  const show = (on: boolean) => ({ initial: false as const, animate: { opacity: on ? 1 : 0, scale: on ? 1 : 0.5 }, transition: tr });
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Segmented label="levels" options={levels.map((l) => ({ id: l, label: l }))} value={lv} onChange={setLv} />
-      <svg viewBox="0 0 430 300" className="w-full rounded-2xl border border-border bg-surface" role="img" aria-label={lv}>
+      <svg viewBox="0 0 430 310" className="w-full rounded-2xl border border-border bg-surface" role="img" aria-label={lv}>
         {LINKS.map(([a, b], i) => {
           const gone = (i * 0.37) % 1 < t * 0.75;
-          return (
-            <motion.line key={i} x1={NEURONS[a][0]} y1={NEURONS[a][1]} x2={NEURONS[b][0]} y2={NEURONS[b][1]} stroke="var(--peri)" strokeWidth={2.5} strokeLinecap="round" initial={false} animate={{ opacity: gone ? 0.06 : 0.55 - t * 0.2 }} transition={tr} />
-          );
+          const [x1, y1] = NEURONS[a], [x2, y2] = NEURONS[b];
+          const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - (x2 - x1) * 0.12;
+          return <motion.path key={i} d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`} fill="none" stroke="var(--peri)" strokeWidth={2} strokeLinecap="round" strokeDasharray={gone ? "2 7" : undefined} initial={false} animate={{ opacity: gone ? 0.14 : 0.5 - t * 0.15 }} transition={tr} />;
         })}
+        {PLAQUES.map(([x, y], i) => (
+          <motion.g key={i} {...show(i < Math.round(t * PLAQUES.length))} style={{ transformOrigin: `${x}px ${y}px` }}><Plaque x={x} y={y} r={10 + (i % 3) * 2} /></motion.g>
+        ))}
         {NEURONS.map(([x, y], i) => {
           const dim = (i * 0.53) % 1 < t * 0.6;
-          return <motion.circle key={i} cx={x} cy={y} r={11} fill="var(--peri)" initial={false} animate={{ opacity: dim ? 0.2 : 1, scale: dim ? 0.8 : 1 }} transition={tr} style={{ transformOrigin: `${x}px ${y}px` }} />;
+          return (
+            <motion.g key={i} initial={false} animate={{ opacity: dim ? 0.32 : 1 }} transition={tr}>
+              <g transform={`translate(${x} ${y}) scale(0.62)`}><CellG kind="pyramidal" colour="var(--peri)" seed={i + 2} axon={false} /></g>
+            </motion.g>
+          );
         })}
-        {[[110, 110], [230, 205], [300, 110], [60, 230], [380, 140], [190, 90]].map(([x, y], i) => (
-          <motion.g key={i} initial={false} animate={{ opacity: i < Math.round(t * 6) ? 1 : 0, scale: i < Math.round(t * 6) ? 1 : 0.4 }} transition={tr} style={{ transformOrigin: `${x}px ${y}px` }}>
-            {[0, 60, 120, 180, 240, 300].map((a) => (
-              <line key={a} x1={x} y1={y} x2={x! + Math.cos((a * Math.PI) / 180) * 13} y2={y! + Math.sin((a * Math.PI) / 180) * 13} stroke="var(--coral)" strokeWidth={2} strokeLinecap="round" />
-            ))}
-            <circle cx={x} cy={y} r={5.5} fill="var(--coral)" />
+        {NEURONS.map(([x, y], i) => (
+          <motion.g key={i} {...show((i * 0.53) % 1 < t * 0.6)} style={{ transformOrigin: `${x}px ${y}px` }}><Tangle x={x} y={y + 1} s={1.15} /></motion.g>
+        ))}
+        {GLIA.map(([x, y], i) => (
+          <motion.g key={i} {...show(i < Math.round(t * GLIA.length))} style={{ transformOrigin: `${x}px ${y}px` }}>
+            <g transform={`translate(${x} ${y}) scale(0.55)`}><CellG kind="microglia" colour="var(--cell-sst)" seed={i + 20} /></g>
           </motion.g>
         ))}
       </svg>
+      {legend.length >= 4 && (
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/80">
+          <li className="flex items-center gap-2"><span className="size-3 rotate-45 rounded-[3px] bg-peri" />{legend[0]}</li>
+          <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-coral/60 ring-2 ring-coral/25" />{legend[1]}</li>
+          <li className="flex items-center gap-2"><svg viewBox="0 0 16 12" className="h-3 w-4" aria-hidden><Tangle x={8} y={6} s={0.9} /></svg>{legend[2]}</li>
+          <li className="flex items-center gap-2"><span className="size-3 rounded-full" style={{ background: "var(--cell-sst)" }} />{legend[3]}</li>
+        </ul>
+      )}
       <p className="kicker">{g.note}</p>
     </div>
   );
 }
 
+/* amyloid collects between neurons; tau tangles form inside them */
 export function SceneSvg({ scene }: { scene: string }) {
   return (
-    <svg viewBox="0 0 220 120" className="w-full rounded-xl border border-border bg-card" aria-hidden>
-      {[[50, 60], [170, 60]].map(([x, y], i) => (
+    <svg viewBox="0 0 220 124" className="w-full rounded-xl border border-border bg-card" aria-hidden>
+      <path d="M72 70 C 96 62, 124 62, 148 70" fill="none" stroke="var(--peri)" strokeOpacity={0.5} strokeWidth={2} strokeLinecap="round" />
+      {[[52, 72], [168, 72]].map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={22} fill="var(--peri-soft)" stroke="var(--peri)" strokeWidth={2} />
-          <path d={`M${x! + (i ? -22 : 22)} ${y} L ${i ? 120 : 100} ${y}`} stroke="var(--peri)" strokeWidth={2} />
-          {scene === "tangle" && <path d={`M${x! - 10} ${y! - 6} q 5 -8 10 0 t 10 0 M${x! - 10} ${y! + 4} q 5 8 10 0 t 10 0`} fill="none" stroke="var(--coral)" strokeWidth={2.5} strokeLinecap="round" />}
+          <g transform={`translate(${x} ${y}) scale(${i ? -0.95 : 0.95} 0.95)`}><CellG kind="pyramidal" colour="var(--peri)" seed={i + 31} axon={false} /></g>
+          {scene === "tangle" && <Tangle x={x!} y={y! + 1} s={1.25} />}
         </g>
       ))}
-      {scene === "plaque" &&
-        [[104, 44], [116, 70], [100, 82], [124, 50], [110, 58]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={4 + (i % 3)} fill="var(--coral)" fillOpacity={0.85} />)}
+      {scene === "plaque" && <Plaque x={110} y={52} r={15} />}
     </svg>
   );
 }
 
-/* 3 · four kinds of brain cell */
-function CellGlyph({ id }: { id: string }) {
-  const c = cellColourVar(id);
-  return (
-    <svg viewBox="0 0 80 60" className="h-14 w-20" aria-hidden>
-      {id === "l2-3-it" && (
-        <>
-          <path d="M20 40 L30 20 L40 40 Z" fill={c} />
-          <path d="M40 34 C 52 30, 62 40, 78 32" fill="none" stroke={c} strokeWidth={2.5} strokeLinecap="round" />
-          <path d="M30 20 L30 6" stroke={c} strokeWidth={2.5} strokeLinecap="round" />
-        </>
-      )}
-      {id === "sst" && (
-        <>
-          <circle cx={36} cy={30} r={10} fill={c} />
-          {[0, 90, 180, 270].map((a) => (
-            <line key={a} x1={36 + Math.cos((a * Math.PI) / 180) * 10} y1={30 + Math.sin((a * Math.PI) / 180) * 10} x2={36 + Math.cos((a * Math.PI) / 180) * 19} y2={30 + Math.sin((a * Math.PI) / 180) * 19} stroke={c} strokeWidth={4} strokeLinecap="round" />
-          ))}
-        </>
-      )}
-      {id === "microglia-pvm" && (
-        <>
-          <circle cx={40} cy={30} r={6} fill={c} />
-          {[20, 80, 150, 210, 280, 330].map((a) => {
-            const r1 = (a * Math.PI) / 180;
-            const x = 40 + Math.cos(r1) * 20, y = 30 + Math.sin(r1) * 20;
-            return <path key={a} d={`M40 30 L${x} ${y} l ${Math.cos(r1 + 0.6) * 6} ${Math.sin(r1 + 0.6) * 6} M${x} ${y} l ${Math.cos(r1 - 0.6) * 6} ${Math.sin(r1 - 0.6) * 6}`} stroke={c} strokeWidth={2} fill="none" strokeLinecap="round" />;
-          })}
-        </>
-      )}
-      {id === "astrocyte" && (
-        <>
-          <path d="M6 30 H74" stroke="var(--foreground)" strokeOpacity={0.25} strokeWidth={3} />
-          {[16, 30, 44, 58].map((x) => <rect key={x} x={x} y={24} width={10} height={12} rx={4} fill={c} fillOpacity={0.75} />)}
-        </>
-      )}
-    </svg>
-  );
-}
+/* 3 · four kinds of brain cell, each drawn with its real shape */
 export function GfxCellGroups({ g }: { g: any }) {
   const groups: { plain: string; sci: string; job: string; cellType: string }[] = g.groups;
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {groups.map((x, i) => (
-        <motion.li key={x.plain} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-card">
-          <span className="absolute inset-x-0 top-0 h-1" style={{ background: cellColourVar(x.cellType) }} />
-          <div className="flex items-start gap-3">
-            <CellGlyph id={x.cellType} />
-            <div className="min-w-0">
-              <p className="font-semibold">{x.plain}</p>
-              <p className="font-mono text-xs tracking-wide text-muted-foreground">{x.sci}</p>
-            </div>
+        <motion.li key={x.plain} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+          <span className="absolute inset-x-0 top-0 z-10 h-1" style={{ background: cellColourVar(x.cellType) }} />
+          <CellPortrait cellType={x.cellType} colour={cellColourVar(x.cellType)} className="block w-full" />
+          <div className="space-y-1 p-4 pt-3">
+            <p className="font-semibold leading-tight">{x.plain}</p>
+            <p className="font-mono text-xs tracking-wide text-muted-foreground">{x.sci}</p>
+            <p className="pt-1 text-sm leading-relaxed text-foreground/80">{x.job}</p>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/80">{x.job}</p>
         </motion.li>
       ))}
     </ul>

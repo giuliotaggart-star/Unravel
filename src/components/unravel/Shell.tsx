@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Compass, Menu, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
@@ -90,7 +90,10 @@ export function SiteMap({ onPick, current }: { onPick?: () => void; current?: st
 }
 
 export function SiteHeader() {
-  const path = useRouterState({ select: (s) => s.location.pathname });
+  const livePath = useRouterState({ select: (s) => s.location.pathname });
+  // The built page shell is drawn for the home page. Until React has taken over, draw the header the same
+  // way, so a page opened directly (a refresh mid-lesson, a link to the poll) starts without a mismatch.
+  const path = useHydrated() ? livePath : "/";
   const current = chapters.find((c) => c.to === path);
   const inPractice = !!current;
   const progress = useScrollProgress();
@@ -239,7 +242,12 @@ export function ChapterOpener({ id, heading, intro, children, compact }: { id: s
             <span className="h-px flex-1 bg-border" aria-hidden />
             <span className="kicker hidden sm:inline">{c.name}</span>
           </div>
-          {!compact && c.title && <p className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</p>}
+          {!compact && c.title && (heading ? (
+            <p className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</p>
+          ) : (
+            // Every page needs one top-level heading: when a chapter has no heading of its own, its title is that heading.
+            <h1 className="font-display-tight mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] text-foreground">{c.title}</h1>
+          ))}
           {!compact && c.line && <p className="mt-3 text-lg text-muted-foreground sm:text-xl">{c.line}</p>}
           {(heading || intro) && (
             <div className="mt-10 max-w-3xl space-y-3">

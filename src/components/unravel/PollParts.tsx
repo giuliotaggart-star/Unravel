@@ -52,7 +52,7 @@ export function StatementSteps({ items, answers, onAnswer, onDone }: { items: Po
             })}
           </div>
           {index > 0 && (
-            <button type="button" onClick={() => { window.clearTimeout(timer.current); setIndex((i) => i - 1); }} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
+            <button type="button" onClick={() => { window.clearTimeout(timer.current); setIndex((i) => i - 1); }} className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
               <ArrowLeft className="size-4" /> {poll.backLabel}
             </button>
           )}
