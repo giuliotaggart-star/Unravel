@@ -236,3 +236,20 @@
 .report-editor ol { list-style: decimal; padding-left: 1.5rem; }
 .report-editor h2 { font-size: 1.5rem; font-weight: 700; margin: 0.75rem 0 0.25rem; }
 .report-editor p, .report-editor div { margin: 0.25rem 0; }
+
+/* While the page's code is still arriving (slow school wifi, a refresh mid-lesson), say so instead of
+   showing an empty page. It waits a second, so a normal load never flashes it. The words come from the
+   data file through the data-loading attribute. */
+main#content:not(:has(> :not(script)))::before {
+  content: attr(data-loading);
+  display: block;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  animation: loading-hint 0.3s 1s both;
+}
+@keyframes loading-hint {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

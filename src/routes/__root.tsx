@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "@/components/unravel/Shell";
 import { Toaster } from "@/components/ui/sonner";
+import { ui } from "@/lib/unravel/data";
 
 function NotFoundComponent() {
   return (
@@ -107,7 +108,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main id="content" className="flex-1">
+        <main id="content" className="flex-1" data-loading={ui("loading")}>
           <Outlet />
         </main>
         <SiteFooter />
