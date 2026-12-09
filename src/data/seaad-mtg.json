@@ -3931,6 +3931,8 @@
     "undo": "Undo",
     "copy": "Copy text",
     "back": "Back to Solo explore",
+    "toLab": "Back to the lab",
+    "toExit": "In a lesson? Finish with the exit poll",
     "words": "{{count}} words"
   },
   "background": {

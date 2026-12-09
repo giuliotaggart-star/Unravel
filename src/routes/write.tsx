@@ -122,7 +122,14 @@ function Write() {
         <p className="font-semibold">{fill(w.prizeBanner)}</p>
         <Button asChild variant="gold" size="pill"><Link to="/prize">{w.prizeBannerLink} →</Link></Button>
       </div>
-      <Link to="/explore" className="inline-flex min-h-11 items-center text-sm font-semibold text-peri-ink hover:underline">← {w.back}</Link>
+      {/* In a lesson the route is lab, report writer, exit poll: both ways are offered here, not only the way back to Solo explore. */}
+      <nav aria-label={data.ui["sections"]} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <span className="flex flex-wrap gap-x-6">
+          <Link to="/lab" className="inline-flex min-h-11 items-center text-sm font-semibold text-peri-ink hover:underline">← {w.toLab}</Link>
+          <Link to="/explore" className="inline-flex min-h-11 items-center text-sm font-semibold text-peri-ink hover:underline">← {w.back}</Link>
+        </span>
+        <Button asChild variant="go" size="pill"><Link to="/exit-poll">{w.toExit} →</Link></Button>
+      </nav>
     </SidePage>
   );
 }
