@@ -3927,6 +3927,8 @@
     "numbered": "Numbered list",
     "heading2": "Heading",
     "clear": "Clear",
+    "cleared": "Report cleared.",
+    "undo": "Undo",
     "copy": "Copy text",
     "back": "Back to Solo explore",
     "words": "{{count}} words"

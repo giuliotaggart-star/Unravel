@@ -70,6 +70,15 @@ function Write() {
     sync();
     toast(G.addHeadingsDone);
   };
+  // Clear empties the page at once, so a slip of the finger must be reversible: the message offers Undo.
+  const clear = () => {
+    const el = ed.current; if (!el) return;
+    const before = el.innerHTML;
+    if (!el.innerText.trim()) return;
+    el.innerHTML = "";
+    sync();
+    toast(w.cleared, { duration: 12000, action: { label: w.undo, onClick: () => { if (ed.current) { ed.current.innerHTML = before; sync(); } } } });
+  };
   const btn = "inline-flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-peri-soft aria-pressed:bg-go aria-pressed:text-primary-foreground";
   return (
     <SidePage heading={w.heading} intro={w.intro}>
@@ -102,7 +111,7 @@ function Write() {
             <Button variant="go" size="pillSm" onClick={addHeadings}>{G.addHeadings}</Button>
             <Button variant="soft" size="pillSm" onClick={() => { checking.current = true; check(); requestAnimationFrame(() => document.getElementById("report-feedback")?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }}><Sparkles className="size-3.5" /> {review ? G.feedback.again : G.feedback.button}</Button>
             <Button variant="soft" size="pillSm" onClick={() => navigator.clipboard?.writeText(ed.current?.innerText || "").then(() => toast(data.ui["copied"]), () => {})}>{w.copy}</Button>
-            <Button variant="quiet" size="pillSm" onClick={() => { if (ed.current) ed.current.innerHTML = ""; sync(); }}>{w.clear}</Button>
+            <Button variant="quiet" size="pillSm" onClick={clear}>{w.clear}</Button>
           </div>
         </div>
       </div>
