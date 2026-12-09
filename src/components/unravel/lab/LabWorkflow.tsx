@@ -560,7 +560,7 @@ export function LabWorkflow({ cs, index, total, st, setSt, onClose, onNextCase }
           </motion.div>
         </AnimatePresence>
         <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 py-4 sm:px-8">
-          <button type="button" onClick={back} className="inline-flex items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
+          <button type="button" onClick={back} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
             <ArrowLeft className="size-4" /> {ui.common.back}
           </button>
           <Button variant="coral" size="pill" aria-disabled={pill.dim || undefined} className={cn(pill.dim && "opacity-50")} onClick={pill.onClick}>

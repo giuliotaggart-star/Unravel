@@ -113,7 +113,7 @@ function Write() {
         <p className="font-semibold">{fill(w.prizeBanner)}</p>
         <Button asChild variant="gold" size="pill"><Link to="/prize">{w.prizeBannerLink} →</Link></Button>
       </div>
-      <Link to="/explore" className="text-sm font-semibold text-peri-ink hover:underline">← {w.back}</Link>
+      <Link to="/explore" className="inline-flex min-h-11 items-center text-sm font-semibold text-peri-ink hover:underline">← {w.back}</Link>
     </SidePage>
   );
 }

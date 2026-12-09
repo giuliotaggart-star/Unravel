@@ -197,7 +197,7 @@ function DataJourney() {
                 </AnimatePresence>
               </div>
               <div className="mt-8 flex items-center justify-between gap-3">
-                <button type="button" onClick={() => setK((x) => Math.max(0, x - 1))} disabled={k === 0} className="inline-flex items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline disabled:invisible">
+                <button type="button" onClick={() => setK((x) => Math.max(0, x - 1))} disabled={k === 0} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline disabled:invisible">
                   <ArrowLeft className="size-4" /> {data.poll.backLabel}
                 </button>
                 {last ? (

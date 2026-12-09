@@ -91,7 +91,7 @@ function ExitPage() {
                   </div>
                   {pollEndpointOn() && <p className="text-sm text-muted-foreground">{poll.privacyShared}</p>}
                   <div className="flex flex-wrap items-center justify-between gap-4">
-                    <button type="button" onClick={() => setPhase("ask")} className="inline-flex items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
+                    <button type="button" onClick={() => setPhase("ask")} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-peri-ink hover:underline">
                       <ArrowLeft className="size-4" /> {poll.backLabel}
                     </button>
                     <Button type="submit" variant="go" size="pill" className="h-12 px-8" disabled={!ratingsDone} aria-describedby={ratingsDone ? undefined : "ratings-needed"}>{ex.submitLabel}</Button>
