@@ -22,14 +22,48 @@ export function anonId(): string {
   return id;
 }
 
-/** Fire-and-forget send to the optional collection address; nothing is sent when it is not set. */
-export function sendPoll(row: StartPoll | ExitPoll) {
-  const endpoint = data.config["pollEndpoint"];
-  if (!isUrl(endpoint)) return;
+const QUEUE = "pollQueue";
+let flushing = false;
+
+/** One attempt to deliver a row. The collector cannot be read back (no-cors), so "sent" means the request got through the network. */
+function post(endpoint: string, row: StartPoll | ExitPoll): Promise<boolean> {
   try {
-    fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(row) }).catch(() => {});
+    return fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(row), keepalive: true }).then(
+      () => true,
+      () => false,
+    );
   } catch {
-    /* offline: kept on the device */
+    return Promise.resolve(false);
   }
+}
+
+/**
+ * Deliver any poll rows still waiting on this device. A row waits when the wifi dropped at the moment it was
+ * sent; it goes again, unchanged, the next time a page loads or the connection comes back. A row is never
+ * altered, so if one is ever delivered twice the two copies are identical (same id, kind and time) and the
+ * analysis drops the repeat.
+ */
+export async function flushPolls(): Promise<void> {
+  const endpoint = data.config["pollEndpoint"];
+  if (!isUrl(endpoint) || flushing) return;
+  flushing = true;
+  try {
+    const waiting = store.get<(StartPoll | ExitPoll)[]>(QUEUE) ?? [];
+    for (const row of waiting) {
+      if (!(await post(endpoint, row))) break;
+      const left = (store.get<(StartPoll | ExitPoll)[]>(QUEUE) ?? []).filter((r) => !(r.anonId === row.anonId && r.kind === row.kind && r.at === row.at));
+      if (left.length) store.set(QUEUE, left);
+      else store.del(QUEUE);
+    }
+  } finally {
+    flushing = false;
+  }
+}
+
+/** Send a poll row to the optional collection address; nothing is sent when it is not set. The row waits on the device until it has gone. */
+export function sendPoll(row: StartPoll | ExitPoll) {
+  if (!isUrl(data.config["pollEndpoint"])) return;
+  store.set(QUEUE, [...(store.get<(StartPoll | ExitPoll)[]>(QUEUE) ?? []), row].slice(-10));
+  void flushPolls();
 }
 export const pollEndpointOn = () => isUrl(data.config["pollEndpoint"]);

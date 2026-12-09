@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "@/components/unravel/Shell";
 import { Toaster } from "@/components/ui/sonner";
 import { ui } from "@/lib/unravel/data";
+import { flushPolls } from "@/lib/unravel/poll";
 
 function NotFoundComponent() {
   return (
@@ -103,6 +104,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // A poll row that could not be sent (the wifi dropped) goes again when a page loads or the connection returns.
+  useEffect(() => {
+    void flushPolls();
+    const again = () => void flushPolls();
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
