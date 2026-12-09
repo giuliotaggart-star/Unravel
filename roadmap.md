@@ -7,6 +7,9 @@
 - Privacy notice: state how long entries and poll rows are kept
 
 ## Done
+- Dress rehearsal on 9 December (Chromebook, phone and desktop sizes, a slow connection, a refresh mid-lab, device storage refused, wifi cut as the poll is sent): every level of the lab, the report writer and both polls run with no errors and no dead ends
+- Found and fixed in that rehearsal: nine colours outside the sRGB range (the Level 2 card turned yellow when faded without GPU drawing); an error on every page opened directly; a blank page while loading on slow wifi; Clear wiping a report with no undo; Back links too small to tap; the poll looping when device storage is refused; a poll row lost if the wifi dropped as it was sent; no way from the report writer to the exit poll; a results tip that called the report's numbers "detail"
+- Poll analysis (`tools/poll-analysis/`): the sheet's export in, a one-page summary with four figures out, tested on made-up rows
 - Browser-tab icon is now an Unravel mark; it was the Imperial wordmark, which the project's own rule keeps off the site until permission is confirmed
 - Journey checked end to end in a browser at desktop and phone width (poll, background, data, lab, report writer, exit poll): no errors, no sideways scrolling, and the only request that leaves the site is the anonymous poll row
 - Warm-up poll asks for the year group before sending, so class results can be compared; every chapter page now has a top-level heading for screen readers
