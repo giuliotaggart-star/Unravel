@@ -108,7 +108,7 @@
     "introSubtitle": "— known as a literature review",
     "introLine": "A scientific report starts with the background: reviewing what researchers already know. That’s where we begin, before working through the other parts of your report.",
     "introTopic": "Alzheimer’s disease",
-    "topicLine": "First, a 2-minute warm-up poll: six statements and three quick ratings. There are no marks. The answers come at the end of the lesson.",
+    "topicLine": "First, a quick warm-up poll: six statements and three quick ratings. There are no marks. The answers come at the end of the lesson.",
     "startLabel": "Start the warm-up poll",
     "options": {
       "true": "True",
@@ -581,9 +581,9 @@
     "cardContinue": "Continue",
     "cardHere": "You are here",
     "curious": {
-      "label": "For the curious: the full numbers",
+      "label": "The full numbers for your report",
       "tips": [
-        "Only two things matter for your report here: which way the value moved, and how strong the evidence is. The rest is detail.",
+        "Start with two things: which way the value moved, and how strong the evidence is. Then open the full numbers below. Your Results needs both medians, the number of donors and the p-value.",
         "Strong reports pick the one or two numbers that test the hypothesis. Open the full numbers and decide which ones earn a place in your write-up.",
         "Every number is shown. Your job is to choose: which figures actually test your hypothesis, and which would just pad the report?"
       ]
@@ -3700,7 +3700,7 @@
         "body": "Early exposure to how scientists analyse real dementia data."
       }
     ],
-    "cta": "Practice now",
+    "cta": "Practise now",
     "headingLead": "Bridging the gap to university research",
     "pathHeading": "Your report, step by step",
     "skipHeading": "Or skip ahead",
